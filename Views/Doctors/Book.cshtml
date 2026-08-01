@@ -1,0 +1,46 @@
+﻿@model HospitalSystem.Models.Appointment
+
+@{
+    var doctor = ViewBag.Doctor as HospitalSystem.Models.Doctor;
+    ViewData["Title"] = "حجز موعد";
+}
+
+<div class="container mt-5">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow-sm p-4">
+                @if (doctor != null)
+                {
+                    <h3 class="text-center mb-3">حجز موعد مع د. @doctor.Name</h3>
+                    <p class="text-center text-muted mb-4">التخصص: @doctor.Specialization</p>
+                }
+
+                <form asp-action="Book" method="post">
+                    <!-- تمرير الـ DoctorId المأخوذ من الـ ViewBag -->
+                    <input type="hidden" name="DoctorId" value="@(doctor?.Id)" />
+
+                    <div class="mb-3">
+                        <label class="form-label">اسم المريض</label>
+                        <input asp-for="PatientName" class="form-control" required />
+                        <span asp-validation-for="PatientName" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">التاريخ (من الأحد إلى الخميس)</label>
+                        <input asp-for="AppointmentDate" type="date" class="form-control" required />
+                        <span asp-validation-for="AppointmentDate" class="text-danger"></span>
+                    </div>
+
+                    <div class="mb-3">
+                        <label class="form-label">الوقت (من 09:00 ص إلى 04:30 م)</label>
+                        <input asp-for="AppointmentTime" type="time" class="form-control" required />
+                        <span asp-validation-for="AppointmentTime" class="text-danger"></span>
+                    </div>
+
+                    <button type="submit" class="btn btn-primary w-100 mb-2">تأكيد الحجز</button>
+                    <a asp-action="Index" class="btn btn-outline-secondary w-100">إلغاء</a>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>

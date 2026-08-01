@@ -1,0 +1,23 @@
+﻿@{
+    ViewData["Title"] = "الصفحة الرئيسية";
+}
+
+<div class="p-5 mb-4 bg-light rounded-3 shadow-sm text-center position-relative overflow-hidden"
+     style="background: linear-gradient(rgba(255, 255, 255, 0.85), rgba(255, 255, 255, 0.85)), url('@Url.Content("~/images/cover1.jpg")') center/cover no-repeat;">
+
+    <div class="container-fluid py-4">
+        <img src="~/images/icon2.png" alt="Hospital Icon" style="width: 80px;" class="mb-3" />
+
+        <h1 class="display-5 fw-bold text-primary">نظام إدارة مواعيد المستشفى</h1>
+        <p class="fs-5 text-muted mt-2">مرحباً بك! يمكنك البحث عن الأطباء وحجز موعد بسهولة.</p>
+
+        <div class="d-flex justify-content-center gap-3 mt-4">
+            <a asp-controller="Doctors" asp-action="Index" class="btn btn-primary btn-lg px-4 shadow-sm">
+                Make Appointment
+            </a>
+            <a asp-controller="Appointments" asp-action="Index" class="btn btn-outline-dark btn-lg px-4 shadow-sm">
+                View Appointments
+            </a>
+        </div>
+    </div>
+</div>

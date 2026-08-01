@@ -1,0 +1,42 @@
+﻿@model IEnumerable<HospitalSystem.Models.Appointment>
+
+@{
+    ViewData["Title"] = "قائمة المواعيد المحجوزة";
+}
+
+<div class="container mt-4">
+    <h2 class="text-center mb-4">جدول المواعيد المحجوزة</h2>
+
+    <table class="table table-bordered table-striped text-center">
+        <thead class="table-dark">
+            <tr>
+                <th>اسم المريض</th>
+                <th>اسم الطبيب</th>
+                <th>التخصص</th>
+                <th>التاريخ</th>
+                <th>الوقت</th>
+            </tr>
+        </thead>
+        <tbody>
+            @if (Model != null && Model.Any())
+            {
+                @foreach (var item in Model)
+                {
+                    <tr>
+                        <td>@item.PatientName</td>
+                        <td>@(item.Doctor != null ? item.Doctor.Name : "غير محدد")</td>
+                        <td>@(item.Doctor != null ? item.Doctor.Specialization : "-")</td>
+                        <td>@item.AppointmentDate.ToString("yyyy-MM-dd")</td>
+                        <td>@item.AppointmentTime.ToString(@"hh\:mm")</td>
+                    </tr>
+                }
+            }
+            else
+            {
+                <tr>
+                    <td colspan="5" class="text-muted">لا يوجد حجوزات حالياً</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+</div>
